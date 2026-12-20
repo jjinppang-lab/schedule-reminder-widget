@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.jo.schedulewidget">
+    <uses-permission android:name="android.permission.READ_CALENDAR"/>
+    <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+    <application android:label="일정·리마인더" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="true">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name=".QuickEntryActivity" android:exported="false" android:theme="@style/PopupTheme" android:windowSoftInputMode="stateVisible|adjustResize" android:taskAffinity="com.jo.schedulewidget.quickentry" android:launchMode="singleInstance" android:excludeFromRecents="true" android:autoRemoveFromRecents="true"/>
+        <activity android:name=".OpenEventActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:noHistory="true"/>
+        <receiver android:name=".ScheduleWidgetProvider" android:exported="true" android:label="남은 일정">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_schedule_info"/>
+        </receiver>
+        <receiver android:name=".ReminderWidgetProvider" android:exported="true" android:label="리마인더">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.jo.schedulewidget.CHECK_REMINDER"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_reminder_info"/>
+        </receiver>
+        <receiver android:name=".MonthWidgetProvider" android:exported="true" android:label="월별 달력">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.jo.schedulewidget.MONTH_PREV"/>
+                <action android:name="com.jo.schedulewidget.MONTH_NEXT"/>
+                <action android:name="com.jo.schedulewidget.MONTH_SELECT"/>
+                <action android:name="com.jo.schedulewidget.MONTH_TODAY"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_month_info"/>
+        </receiver>
+        <receiver android:name=".QuickAddWidgetProvider" android:exported="true" android:label="빠른 등록">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_info"/>
+        </receiver>
+    <service android:name=".ScheduleWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <service android:name=".ReminderWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <service android:name=".MonthWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+    </application>
+</manifest>

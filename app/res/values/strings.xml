@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="widget_schedule_desc">남은 일정 리스트와 빠른 입력</string>
+<string name="widget_reminder_desc">바로 체크하는 리마인더 체크리스트</string>
+<string name="widget_quick_desc">빠른 입력 팝업 열기</string>
+<string name="widget_month_desc">월별 달력과 선택한 날 일정</string>
+</resources>

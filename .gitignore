@@ -1,0 +1,5 @@
+keystore.jks
+*.jks
+app/build/
+tools/
+*.apk

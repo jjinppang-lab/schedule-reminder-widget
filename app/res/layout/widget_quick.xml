@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="8dp">
+        <TextView android:id="@+id/quick_plus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="+" android:textSize="40sp" android:textColor="#FFFFFF" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/quick_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="빠른 등록" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+    </LinearLayout>
+</FrameLayout>
